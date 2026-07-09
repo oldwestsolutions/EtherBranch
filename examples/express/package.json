@@ -1,0 +1,18 @@
+{
+  "name": "@etherbranch/example-express",
+  "version": "0.0.0",
+  "private": true,
+  "description": "EtherBranch Express example — payments backend-for-frontend, webhooks, and a demo UI.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "@etherbranch/node": "workspace:*",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0"
+  }
+}
