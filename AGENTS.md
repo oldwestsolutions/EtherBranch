@@ -19,7 +19,7 @@ Standard scripts are defined in the root `package.json`:
 - `pnpm lint` / `pnpm typecheck` / `pnpm format` — ESLint, `tsc --noEmit`, Prettier.
 - Filter a single package: `pnpm --filter @etherbranch/sdk-core <script>`.
 
-## Cursor Cloud specific instructions
+## Development environment notes
 
 - **Build before testing packages or running examples.** Packages consume each other via their built
   `dist/` output (workspace `dependencies`), so `pnpm typecheck`/`pnpm test` and the examples can fail
