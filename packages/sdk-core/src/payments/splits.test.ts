@@ -8,7 +8,12 @@ const C = '0x3333333333333333333333333333333333333333' as Address;
 
 describe('validateSplit', () => {
   it('accepts splits summing to 10000 bps', () => {
-    expect(() => validateSplit([{ address: A, bps: 6000 }, { address: B, bps: 4000 }])).not.toThrow();
+    expect(() =>
+      validateSplit([
+        { address: A, bps: 6000 },
+        { address: B, bps: 4000 },
+      ]),
+    ).not.toThrow();
   });
 
   it('rejects splits that do not sum to 100%', () => {
@@ -17,7 +22,10 @@ describe('validateSplit', () => {
 
   it('rejects duplicate recipients', () => {
     expect(() =>
-      validateSplit([{ address: A, bps: 5000 }, { address: A, bps: 5000 }]),
+      validateSplit([
+        { address: A, bps: 5000 },
+        { address: A, bps: 5000 },
+      ]),
     ).toThrow(/Duplicate/);
   });
 

@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  ethToWei,
-  formatAmount,
-  formatUnits,
-  parseUnits,
-  toAmount,
-  weiToEth,
-} from './amount.js';
+import { ethToWei, formatAmount, formatUnits, parseUnits, toAmount, weiToEth } from './amount.js';
 
 describe('parseUnits', () => {
   it('parses whole numbers', () => {

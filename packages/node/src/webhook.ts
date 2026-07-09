@@ -1,9 +1,5 @@
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
-import {
-  constructEvent,
-  WebhookVerificationError,
-  type WebhookEvent,
-} from '@etherbranch/sdk-core';
+import { constructEvent, WebhookVerificationError, type WebhookEvent } from '@etherbranch/sdk-core';
 
 const SIGNATURE_HEADER = 'etherbranch-signature';
 

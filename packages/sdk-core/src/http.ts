@@ -159,7 +159,9 @@ export class HttpClient {
     if (error instanceof RateLimitError) {
       return true;
     }
-    return error instanceof EtherBranchError && !!error.status && RETRYABLE_STATUS.has(error.status);
+    return (
+      error instanceof EtherBranchError && !!error.status && RETRYABLE_STATUS.has(error.status)
+    );
   }
 }
 

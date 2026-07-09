@@ -38,7 +38,9 @@ app.post(
 ```ts
 export const POST = createWebhookRoute({
   secret: process.env.ETHERBRANCH_WEBHOOK_SECRET!,
-  onEvent: async (event) => { /* ... */ },
+  onEvent: async (event) => {
+    /* ... */
+  },
 });
 ```
 

@@ -25,7 +25,9 @@ Run the `node` example to see this end-to-end offline:
 // app/api/etherbranch/webhook/route.ts
 export const POST = createWebhookRoute({
   secret: process.env.ETHERBRANCH_WEBHOOK_SECRET!,
-  onEvent: async (event) => { /* fulfil order */ },
+  onEvent: async (event) => {
+    /* fulfil order */
+  },
 });
 ```
 

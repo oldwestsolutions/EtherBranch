@@ -28,7 +28,10 @@ export function RevenueDashboard({ summary, decimals = 6, className }: RevenueDa
       className={className}
       style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}
     >
-      <Stat label="Total Volume" value={`${formatUnits(summary.totalVolume, decimals)} ${summary.asset}`} />
+      <Stat
+        label="Total Volume"
+        value={`${formatUnits(summary.totalVolume, decimals)} ${summary.asset}`}
+      />
       <Stat label="Payments" value={String(summary.totalPayments)} />
       <Stat label="Unique Wallets" value={String(summary.uniqueWallets)} />
     </div>

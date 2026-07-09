@@ -5,16 +5,16 @@ sources live in [`@etherbranch/contracts`](../packages/contracts).
 
 ## Templates
 
-| Template id | Contract | Purpose |
-| --- | --- | --- |
-| `revenue-split` | `RevenueSplit` | Forward ETH/ERC-20 by basis points |
-| `organization-treasury` | `OrganizationTreasury` | M-of-N multisig treasury |
-| `subscription-billing` | `SubscriptionBilling` | Recurring USDC billing |
-| `escrow` | `Escrow` | Two-party escrow with arbiter |
-| `creator-royalties` | — | EIP-2981 royalty router |
-| `payroll` | — | Streaming payroll |
-| `membership-rewards` | — | Token-gated rewards (ERC-1155) |
-| `nft-collection` | — | ERC-721 collection with royalties |
+| Template id             | Contract               | Purpose                            |
+| ----------------------- | ---------------------- | ---------------------------------- |
+| `revenue-split`         | `RevenueSplit`         | Forward ETH/ERC-20 by basis points |
+| `organization-treasury` | `OrganizationTreasury` | M-of-N multisig treasury           |
+| `subscription-billing`  | `SubscriptionBilling`  | Recurring USDC billing             |
+| `escrow`                | `Escrow`               | Two-party escrow with arbiter      |
+| `creator-royalties`     | —                      | EIP-2981 royalty router            |
+| `payroll`               | —                      | Streaming payroll                  |
+| `membership-rewards`    | —                      | Token-gated rewards (ERC-1155)     |
+| `nft-collection`        | —                      | ERC-721 collection with royalties  |
 
 List them programmatically:
 

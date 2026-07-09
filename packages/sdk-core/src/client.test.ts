@@ -38,11 +38,12 @@ describe('EtherBranch client', () => {
   });
 
   it('routes a payment create through fetch', async () => {
-    const fetchMock = vi.fn(async () =>
-      new Response(JSON.stringify({ id: 'pay_1', status: 'pending' }), {
-        status: 200,
-        headers: { 'content-type': 'application/json' },
-      }),
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(JSON.stringify({ id: 'pay_1', status: 'pending' }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        }),
     );
     const eb = new EtherBranch({ apiKey: 'sk_test', fetch: fetchMock as unknown as typeof fetch });
     const payment = await eb.payments.create({

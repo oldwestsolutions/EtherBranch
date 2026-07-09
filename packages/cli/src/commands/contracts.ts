@@ -21,7 +21,9 @@ export interface DeployOptions {
 export async function deployContract(templateId: string, options: DeployOptions): Promise<void> {
   const template = getTemplate(templateId);
   if (!template) {
-    console.error(ui.error(`Unknown template "${templateId}". Run \`etherbranch contracts list\`.`));
+    console.error(
+      ui.error(`Unknown template "${templateId}". Run \`etherbranch contracts list\`.`),
+    );
     process.exitCode = 1;
     return;
   }

@@ -15,10 +15,10 @@ const members = await eb.organizations.members(org.id);
 
 ## Roles
 
-| Role | Capabilities |
-| --- | --- |
-| `owner` | Full control, billing, deletion |
-| `admin` | Manage members, wallets, contracts |
-| `developer` | API keys, payments, contracts |
-| `finance` | Treasuries, distributions, analytics |
-| `viewer` | Read-only |
+| Role        | Capabilities                         |
+| ----------- | ------------------------------------ |
+| `owner`     | Full control, billing, deletion      |
+| `admin`     | Manage members, wallets, contracts   |
+| `developer` | API keys, payments, contracts        |
+| `finance`   | Treasuries, distributions, analytics |
+| `viewer`    | Read-only                            |

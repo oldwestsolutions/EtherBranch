@@ -55,7 +55,10 @@ export interface RewardOptions {
 export function sendReward(options: RewardOptions): Promise<void> {
   const eb = requireClient();
   return run(() =>
-    eb.tokens.reward({ token: options.token, recipients: [{ address: options.to, amount: options.amount }] }),
+    eb.tokens.reward({
+      token: options.token,
+      recipients: [{ address: options.to, amount: options.amount }],
+    }),
   );
 }
 

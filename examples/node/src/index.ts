@@ -44,7 +44,9 @@ async function main() {
     amount: '25.00',
     to: '0x52908400098527886E0F7030069857D2E4169EE7' as Address,
   });
-  console.log(`   → ${payment.id} for ${formatUnits(payment.amount, 6)} USDC (${payment.status})\n`);
+  console.log(
+    `   → ${payment.id} for ${formatUnits(payment.amount, 6)} USDC (${payment.status})\n`,
+  );
 
   console.log('2) Split $100 USDC across collaborators (70 / 30)');
   const payouts = computeSplit(parseUnits('100', 6), [

@@ -34,11 +34,11 @@ const smart = await eb.wallets.createSmartAccount({ owner: address });
 
 ## API
 
-| Method | Description |
-| --- | --- |
-| `wallets.link(params)` | Link an EOA to the account |
-| `wallets.list(opts)` | List linked wallets |
-| `wallets.retrieve(id)` | Get a wallet |
-| `wallets.verify(params)` | Verify ownership via SIWE |
+| Method                               | Description                      |
+| ------------------------------------ | -------------------------------- |
+| `wallets.link(params)`               | Link an EOA to the account       |
+| `wallets.list(opts)`                 | List linked wallets              |
+| `wallets.retrieve(id)`               | Get a wallet                     |
+| `wallets.verify(params)`             | Verify ownership via SIWE        |
 | `wallets.createSmartAccount(params)` | Create/reference a smart account |
-| `wallets.unlink(id)` | Remove a linked wallet |
+| `wallets.unlink(id)`                 | Remove a linked wallet           |

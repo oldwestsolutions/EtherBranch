@@ -36,23 +36,19 @@ export type * from './payments/types.js';
 
 // Contracts
 export { ContractsResource } from './contracts/contracts.js';
-export {
-  CONTRACT_TEMPLATES,
-  getTemplate,
-  listTemplates,
-} from './contracts/templates.js';
+export { CONTRACT_TEMPLATES, getTemplate, listTemplates } from './contracts/templates.js';
 export type { ContractTemplate, ContractCategory } from './contracts/templates.js';
-export {
-  estimateGasCost,
-  applyGasBuffer,
-  gweiToWei,
-  eip1559MaxFee,
-} from './contracts/gas.js';
+export { estimateGasCost, applyGasBuffer, gweiToWei, eip1559MaxFee } from './contracts/gas.js';
 export type * from './contracts/types.js';
 
 // Treasury, organizations, tokens, nft, analytics
 export { TreasuryResource } from './treasury/index.js';
-export type { Treasury, TreasuryBalance, CreateTreasuryParams, DistributeParams } from './treasury/index.js';
+export type {
+  Treasury,
+  TreasuryBalance,
+  CreateTreasuryParams,
+  DistributeParams,
+} from './treasury/index.js';
 export { OrganizationsResource } from './organizations/index.js';
 export type {
   Organization,

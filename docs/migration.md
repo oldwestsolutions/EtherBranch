@@ -8,13 +8,13 @@
 
 ## From Stripe (mental model)
 
-| Stripe | EtherBranch |
-| --- | --- |
-| `PaymentIntent` | `payments.create` |
-| `Checkout Session` | `payments.createRequest` |
-| `Subscription` | `subscription-billing` contract template |
-| `Connect` transfers | revenue `split` / `treasury.distribute` |
-| Webhook `constructEvent` | `constructEvent` (same ergonomics) |
+| Stripe                   | EtherBranch                              |
+| ------------------------ | ---------------------------------------- |
+| `PaymentIntent`          | `payments.create`                        |
+| `Checkout Session`       | `payments.createRequest`                 |
+| `Subscription`           | `subscription-billing` contract template |
+| `Connect` transfers      | revenue `split` / `treasury.distribute`  |
+| Webhook `constructEvent` | `constructEvent` (same ergonomics)       |
 
 ## Versioning
 

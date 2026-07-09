@@ -76,7 +76,9 @@ export function createMockFetch(): typeof fetch {
     if (method === 'GET' && path.startsWith('/v1/payments/')) {
       const id = path.split('/').pop();
       const found = payments.find((p) => p.id === id);
-      return found ? json(found) : json({ error: { code: 'not_found', message: 'No such payment' } }, 404);
+      return found
+        ? json(found)
+        : json({ error: { code: 'not_found', message: 'No such payment' } }, 404);
     }
 
     if (method === 'GET' && path === '/v1/wallets') {

@@ -32,13 +32,13 @@ strongly-typed developer platform.
 
 ## Packages
 
-| Package | Description |
-| --- | --- |
-| `@etherbranch/sdk-core` | Framework-agnostic core SDK |
-| `@etherbranch/react` | React components & hooks |
-| `@etherbranch/nextjs` | Next.js App Router integration |
-| `@etherbranch/node` | Express/Node server helpers |
-| `@etherbranch/cli` | Official command-line interface |
-| `@etherbranch/contracts` | Solidity contract templates |
+| Package                                                                     | Description                     |
+| --------------------------------------------------------------------------- | ------------------------------- |
+| `@etherbranch/sdk-core`                                                     | Framework-agnostic core SDK     |
+| `@etherbranch/react`                                                        | React components & hooks        |
+| `@etherbranch/nextjs`                                                       | Next.js App Router integration  |
+| `@etherbranch/node`                                                         | Express/Node server helpers     |
+| `@etherbranch/cli`                                                          | Official command-line interface |
+| `@etherbranch/contracts`                                                    | Solidity contract templates     |
 | `@etherbranch/wallets` · `payments` · `treasury` · `analytics` · `webhooks` | Focused subsets of the core SDK |
-| `@etherbranch/openapi-client` | Lightweight typed HTTP client |
+| `@etherbranch/openapi-client`                                               | Lightweight typed HTTP client   |

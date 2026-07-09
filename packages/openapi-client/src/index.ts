@@ -4,11 +4,7 @@
  * A tiny, strongly-typed HTTP client mirroring the EtherBranch OpenAPI 3.1 spec.
  * Use this when you want a thin, dependency-light client instead of the full SDK.
  */
-import {
-  DEFAULT_BASE_URL,
-  EtherBranchError,
-  type ErrorCode,
-} from '@etherbranch/shared';
+import { DEFAULT_BASE_URL, EtherBranchError, type ErrorCode } from '@etherbranch/shared';
 
 export interface OpenApiClientOptions {
   apiKey: string;

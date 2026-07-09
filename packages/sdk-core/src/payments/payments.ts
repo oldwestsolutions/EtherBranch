@@ -1,4 +1,8 @@
-import { idempotencyKey as generateIdempotencyKey, type ListOptions, type Page } from '@etherbranch/shared';
+import {
+  idempotencyKey as generateIdempotencyKey,
+  type ListOptions,
+  type Page,
+} from '@etherbranch/shared';
 import { Resource } from '../resources/base.js';
 import type {
   CreateEscrowParams,

@@ -76,7 +76,9 @@ export function computeSplit(total: bigint, recipients: SplitRecipient[]): Split
   // Assign leftover indivisible units to the largest fractional remainders first.
   const order = [...payouts]
     .map((p, index) => ({ index, remainder: p.remainder }))
-    .sort((a, b) => (b.remainder === a.remainder ? a.index - b.index : b.remainder > a.remainder ? 1 : -1));
+    .sort((a, b) =>
+      b.remainder === a.remainder ? a.index - b.index : b.remainder > a.remainder ? 1 : -1,
+    );
 
   let cursor = 0;
   while (leftover > 0n && order.length > 0) {

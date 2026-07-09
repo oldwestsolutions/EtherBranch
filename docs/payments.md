@@ -4,8 +4,8 @@
 
 ```ts
 const payment = await eb.payments.create({
-  asset: 'USDC',      // or 'ETH', or any supported ERC-20 symbol
-  amount: '25.00',    // human-readable; converted to smallest units
+  asset: 'USDC', // or 'ETH', or any supported ERC-20 symbol
+  amount: '25.00', // human-readable; converted to smallest units
   to: '0xRecipient...',
 });
 ```
@@ -54,6 +54,6 @@ await eb.payments.releaseEscrow(escrow.id); // or refundEscrow(escrow.id)
 ```ts
 import { applyGasBuffer, estimateGasCost, gweiToWei } from '@etherbranch/sdk-core';
 
-const limit = applyGasBuffer(21000n, 20);           // +20% headroom
+const limit = applyGasBuffer(21000n, 20); // +20% headroom
 const cost = estimateGasCost(limit, gweiToWei(30)); // max fee in wei
 ```

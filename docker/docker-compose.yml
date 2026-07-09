@@ -1,0 +1,12 @@
+services:
+  etherbranch-example:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - '4000:4000'
+    environment:
+      # Leave unset to run in offline mock mode.
+      # ETHERBRANCH_API_KEY: ${ETHERBRANCH_API_KEY}
+      ETHERBRANCH_WEBHOOK_SECRET: whsec_demo_secret
+      PORT: '4000'

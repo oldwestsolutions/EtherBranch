@@ -49,7 +49,12 @@ const request = await eb.payments.create({
 The SDK ships tested, dependency-free helpers you can use anywhere:
 
 ```ts
-import { computeSplit, buildSiweMessage, verifySignature, applyGasBuffer } from '@etherbranch/sdk-core';
+import {
+  computeSplit,
+  buildSiweMessage,
+  verifySignature,
+  applyGasBuffer,
+} from '@etherbranch/sdk-core';
 
 computeSplit(100n, [
   { address: '0xa...', bps: 3333 },

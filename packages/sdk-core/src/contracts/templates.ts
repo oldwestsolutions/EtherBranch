@@ -5,14 +5,7 @@
  */
 
 export type ContractCategory =
-  | 'revenue'
-  | 'treasury'
-  | 'subscription'
-  | 'escrow'
-  | 'payroll'
-  | 'rewards'
-  | 'nft'
-  | 'token';
+  'revenue' | 'treasury' | 'subscription' | 'escrow' | 'payroll' | 'rewards' | 'nft' | 'token';
 
 export interface ContractTemplate {
   /** Stable identifier used by the API and CLI. */

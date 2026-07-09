@@ -71,7 +71,10 @@ app.post('/api/etherbranch/demo-webhook', async (_req, res) => {
   const signature = await signPayload(WEBHOOK_SECRET, payload, timestamp);
   const response = await fetch(`http://localhost:${PORT}/api/etherbranch/webhook`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'etherbranch-signature': `t=${timestamp},v1=${signature}` },
+    headers: {
+      'content-type': 'application/json',
+      'etherbranch-signature': `t=${timestamp},v1=${signature}`,
+    },
     body: payload,
   });
   res.json({ delivered: response.ok, status: response.status });

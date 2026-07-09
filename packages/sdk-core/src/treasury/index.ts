@@ -53,7 +53,10 @@ export class TreasuryResource extends Resource {
   }
 
   /** Distribute treasury funds across recipients by basis points. */
-  distribute(treasuryId: string, params: DistributeParams): Promise<{ id: string; status: string }> {
+  distribute(
+    treasuryId: string,
+    params: DistributeParams,
+  ): Promise<{ id: string; status: string }> {
     return this.http.request('POST', `/v1/treasuries/${treasuryId}/distribute`, { body: params });
   }
 }
