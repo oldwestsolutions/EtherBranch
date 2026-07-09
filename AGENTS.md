@@ -26,7 +26,7 @@ Standard scripts are defined in the root `package.json`:
   with "Cannot find module '@etherbranch/…'" until `pnpm build` has run at least once. The update
   script runs `pnpm build` for this reason.
 - **esbuild native binary must be allowed.** `tsup` and `vitest` depend on esbuild's postinstall.
-  This is handled via `pnpm.onlyBuiltDependencies` in the root `package.json`; do not remove it, or
+  This is handled via `onlyBuiltDependencies` in `pnpm-workspace.yaml`; do not remove it, or
   builds will fail. (A `sharp` build-script warning during install is unrelated and safe to ignore.)
 - **Examples run offline by default.** `examples/express` and `examples/node` inject a mock `fetch`
   into the SDK when `ETHERBRANCH_API_KEY` is unset, so they work end-to-end without credentials or
