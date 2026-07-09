@@ -15,6 +15,22 @@ function bytesToHex(bytes: ArrayBuffer): string {
   return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+let subtleCryptoPromise: Promise<SubtleCrypto> | undefined;
+
+/** Web Crypto subtle API — global in modern runtimes, `node:crypto` on Node 18. */
+async function getSubtleCrypto(): Promise<SubtleCrypto> {
+  if (!subtleCryptoPromise) {
+    subtleCryptoPromise = (async () => {
+      if (globalThis.crypto?.subtle) {
+        return globalThis.crypto.subtle;
+      }
+      const { webcrypto } = await import('node:crypto');
+      return webcrypto.subtle;
+    })();
+  }
+  return subtleCryptoPromise;
+}
+
 /** Constant-time string comparison to prevent timing attacks. */
 export function timingSafeEqual(a: string, b: string): boolean {
   if (a.length !== b.length) {
@@ -36,14 +52,15 @@ export async function signPayload(
   payload: string,
   timestamp: number,
 ): Promise<string> {
-  const key = await crypto.subtle.importKey(
+  const subtle = await getSubtleCrypto();
+  const key = await subtle.importKey(
     'raw',
     toBytes(secret),
     { name: 'HMAC', hash: 'SHA-256' },
     false,
     ['sign'],
   );
-  const signature = await crypto.subtle.sign('HMAC', key, toBytes(`${timestamp}.${payload}`));
+  const signature = await subtle.sign('HMAC', key, toBytes(`${timestamp}.${payload}`));
   return bytesToHex(signature);
 }
 
