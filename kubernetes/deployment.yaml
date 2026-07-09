@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etherbranch-example
+  labels:
+    app: etherbranch-example
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: etherbranch-example
+  template:
+    metadata:
+      labels:
+        app: etherbranch-example
+    spec:
+      containers:
+        - name: etherbranch-example
+          image: ghcr.io/oldwestsolutions/etherbranch-example:latest
+          ports:
+            - containerPort: 4000
+          env:
+            - name: PORT
+              value: '4000'
+            - name: ETHERBRANCH_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: etherbranch-secrets
+                  key: api-key
+                  optional: true
+            - name: ETHERBRANCH_WEBHOOK_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: etherbranch-secrets
+                  key: webhook-secret
+                  optional: true
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 4000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi

@@ -1,0 +1,389 @@
+openapi: 3.1.0
+info:
+  title: EtherBranch API
+  version: '2026-01-01'
+  summary: Programmable Ethereum Infrastructure for the Internet.
+  description: |
+    The EtherBranch REST API lets you move value on Ethereum and EVM chains:
+    wallets, payments (ETH & USDC), smart contracts, treasuries, tokens, NFTs,
+    analytics, and webhooks.
+
+    All requests are authenticated with a bearer API key. All monetary values are
+    expressed in the smallest indivisible unit as decimal strings unless noted.
+  license:
+    name: MIT
+    identifier: MIT
+  contact:
+    name: EtherBranch Developers
+    url: https://github.com/oldwestsolutions/EtherBranch
+servers:
+  - url: https://api.etherbranch.dev
+    description: Production
+security:
+  - bearerAuth: []
+tags:
+  - name: Wallets
+  - name: Payments
+  - name: Contracts
+  - name: Treasuries
+  - name: Tokens
+  - name: NFTs
+  - name: Analytics
+  - name: Webhooks
+paths:
+  /v1/wallets:
+    get:
+      tags: [Wallets]
+      operationId: listWallets
+      summary: List linked wallets
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: A page of wallets.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WalletPage' }
+    post:
+      tags: [Wallets]
+      operationId: linkWallet
+      summary: Link a wallet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LinkWalletRequest' }
+      responses:
+        '201':
+          description: The linked wallet.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Wallet' }
+        '400': { $ref: '#/components/responses/Error' }
+  /v1/wallets/verify:
+    post:
+      tags: [Wallets]
+      operationId: verifyWallet
+      summary: Verify wallet ownership via SIWE
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VerifyWalletRequest' }
+      responses:
+        '200':
+          description: The verified wallet.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Wallet' }
+        '400': { $ref: '#/components/responses/Error' }
+  /v1/payments:
+    get:
+      tags: [Payments]
+      operationId: listPayments
+      summary: List payments
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: A page of payments.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PaymentPage' }
+    post:
+      tags: [Payments]
+      operationId: createPayment
+      summary: Create a payment
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreatePaymentRequest' }
+      responses:
+        '201':
+          description: The created payment.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Payment' }
+        '400': { $ref: '#/components/responses/Error' }
+        '402': { $ref: '#/components/responses/Error' }
+  /v1/payments/{id}:
+    get:
+      tags: [Payments]
+      operationId: getPayment
+      summary: Retrieve a payment
+      parameters:
+        - $ref: '#/components/parameters/PathId'
+      responses:
+        '200':
+          description: The payment.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Payment' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/contracts:
+    post:
+      tags: [Contracts]
+      operationId: deployContract
+      summary: Deploy a contract template
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DeployContractRequest' }
+      responses:
+        '201':
+          description: The deployed contract.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Contract' }
+        '400': { $ref: '#/components/responses/Error' }
+  /v1/treasuries:
+    post:
+      tags: [Treasuries]
+      operationId: createTreasury
+      summary: Create a treasury
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateTreasuryRequest' }
+      responses:
+        '201':
+          description: The created treasury.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Treasury' }
+  /v1/analytics/summary:
+    get:
+      tags: [Analytics]
+      operationId: analyticsSummary
+      summary: Payment analytics summary
+      responses:
+        '200':
+          description: Aggregated metrics.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnalyticsSummary' }
+  /v1/webhook-endpoints:
+    post:
+      tags: [Webhooks]
+      operationId: createWebhookEndpoint
+      summary: Register a webhook endpoint
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateWebhookEndpointRequest' }
+      responses:
+        '201':
+          description: The created endpoint (secret returned once).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WebhookEndpoint' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: API key
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    Cursor:
+      name: cursor
+      in: query
+      schema: { type: string }
+    PathId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      schema: { type: string }
+  responses:
+    Error:
+      description: An error occurred.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Address:
+      type: string
+      pattern: '^0x[0-9a-fA-F]{40}$'
+      examples: ['0x52908400098527886E0F7030069857D2E4169EE7']
+    Hash:
+      type: string
+      pattern: '^0x[0-9a-fA-F]{64}$'
+    ChainId:
+      type: integer
+      enum: [1, 11155111, 8453, 84532, 10, 42161, 137]
+    Asset:
+      type: string
+      examples: ['USDC', 'ETH']
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum:
+                - invalid_request
+                - authentication_error
+                - authorization_error
+                - not_found
+                - rate_limited
+                - conflict
+                - insufficient_funds
+                - transaction_failed
+                - unsupported_chain
+                - internal_error
+            message: { type: string }
+            details: { type: object, additionalProperties: true }
+    Wallet:
+      type: object
+      required: [id, address, chainId, verified, smartAccount, createdAt]
+      properties:
+        id: { type: string }
+        address: { $ref: '#/components/schemas/Address' }
+        chainId: { $ref: '#/components/schemas/ChainId' }
+        label: { type: string }
+        verified: { type: boolean }
+        smartAccount: { type: boolean }
+        createdAt: { type: string, format: date-time }
+    WalletPage:
+      type: object
+      required: [data, hasMore]
+      properties:
+        data: { type: array, items: { $ref: '#/components/schemas/Wallet' } }
+        hasMore: { type: boolean }
+        nextCursor: { type: string }
+    LinkWalletRequest:
+      type: object
+      required: [address]
+      properties:
+        address: { $ref: '#/components/schemas/Address' }
+        chainId: { $ref: '#/components/schemas/ChainId' }
+        label: { type: string }
+    VerifyWalletRequest:
+      type: object
+      required: [address, message, signature]
+      properties:
+        address: { $ref: '#/components/schemas/Address' }
+        message: { type: string }
+        signature: { type: string, pattern: '^0x[0-9a-fA-F]+$' }
+    SplitRecipient:
+      type: object
+      required: [address, bps]
+      properties:
+        address: { $ref: '#/components/schemas/Address' }
+        bps: { type: integer, minimum: 1, maximum: 10000 }
+        label: { type: string }
+    Payment:
+      type: object
+      required: [id, status, asset, amount, to, chainId, createdAt]
+      properties:
+        id: { type: string }
+        status: { type: string, enum: [pending, confirmed, failed, dropped] }
+        asset: { $ref: '#/components/schemas/Asset' }
+        amount: { type: string, description: Smallest-unit amount as a decimal string. }
+        from: { $ref: '#/components/schemas/Address' }
+        to: { $ref: '#/components/schemas/Address' }
+        chainId: { $ref: '#/components/schemas/ChainId' }
+        txHash: { $ref: '#/components/schemas/Hash' }
+        createdAt: { type: string, format: date-time }
+        metadata: { type: object, additionalProperties: { type: string } }
+    PaymentPage:
+      type: object
+      required: [data, hasMore]
+      properties:
+        data: { type: array, items: { $ref: '#/components/schemas/Payment' } }
+        hasMore: { type: boolean }
+        nextCursor: { type: string }
+    CreatePaymentRequest:
+      type: object
+      required: [asset, amount, to]
+      properties:
+        asset: { $ref: '#/components/schemas/Asset' }
+        amount: { type: string, description: Human-readable amount, e.g. "25.00". }
+        to: { $ref: '#/components/schemas/Address' }
+        from: { $ref: '#/components/schemas/Address' }
+        chainId: { $ref: '#/components/schemas/ChainId' }
+        split:
+          type: array
+          items: { $ref: '#/components/schemas/SplitRecipient' }
+        metadata: { type: object, additionalProperties: { type: string } }
+    Contract:
+      type: object
+      required: [id, templateId, address, chainId, createdAt]
+      properties:
+        id: { type: string }
+        templateId: { type: string }
+        address: { $ref: '#/components/schemas/Address' }
+        chainId: { $ref: '#/components/schemas/ChainId' }
+        deployTxHash: { $ref: '#/components/schemas/Hash' }
+        createdAt: { type: string, format: date-time }
+    DeployContractRequest:
+      type: object
+      required: [templateId, args]
+      properties:
+        templateId:
+          type: string
+          examples: ['revenue-split', 'escrow', 'organization-treasury']
+        chainId: { $ref: '#/components/schemas/ChainId' }
+        args: { type: object, additionalProperties: true }
+    Treasury:
+      type: object
+      required: [id, name, address, chainId, signers, threshold, createdAt]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        address: { $ref: '#/components/schemas/Address' }
+        chainId: { $ref: '#/components/schemas/ChainId' }
+        signers: { type: array, items: { $ref: '#/components/schemas/Address' } }
+        threshold: { type: integer, minimum: 1 }
+        createdAt: { type: string, format: date-time }
+    CreateTreasuryRequest:
+      type: object
+      required: [name, signers, threshold]
+      properties:
+        name: { type: string }
+        signers: { type: array, items: { $ref: '#/components/schemas/Address' } }
+        threshold: { type: integer, minimum: 1 }
+        chainId: { $ref: '#/components/schemas/ChainId' }
+    AnalyticsSummary:
+      type: object
+      required: [totalVolume, totalPayments, uniqueWallets, asset]
+      properties:
+        totalVolume: { type: string }
+        totalPayments: { type: integer }
+        uniqueWallets: { type: integer }
+        asset: { $ref: '#/components/schemas/Asset' }
+    WebhookEndpoint:
+      type: object
+      required: [id, url, events, enabled, createdAt]
+      properties:
+        id: { type: string }
+        url: { type: string, format: uri }
+        events: { type: array, items: { type: string } }
+        secret: { type: string, description: Returned only on creation. }
+        enabled: { type: boolean }
+        createdAt: { type: string, format: date-time }
+    CreateWebhookEndpointRequest:
+      type: object
+      required: [url, events]
+      properties:
+        url: { type: string, format: uri }
+        events: { type: array, items: { type: string } }

@@ -1,0 +1,5 @@
+# Default owners for everything in the repo.
+* @oldwestsolutions
+
+# Package-specific ownership can be added as the team grows, e.g.:
+# /packages/contracts/ @oldwestsolutions/smart-contracts

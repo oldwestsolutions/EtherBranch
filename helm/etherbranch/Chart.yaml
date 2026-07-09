@@ -1,0 +1,11 @@
+apiVersion: v2
+name: etherbranch
+description: Helm chart for deploying an EtherBranch service.
+type: application
+version: 0.1.0
+appVersion: '0.1.0'
+keywords:
+  - ethereum
+  - payments
+  - etherbranch
+home: https://github.com/oldwestsolutions/EtherBranch

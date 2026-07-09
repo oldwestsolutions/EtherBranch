@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EtherBranch · Express Example</title>
+    <style>
+      :root {
+        --bg: #0b0d12;
+        --panel: #12151c;
+        --border: #232833;
+        --text: #e7ebf0;
+        --muted: #9aa4b2;
+        --brand: #3ecf8e;
+        --brand-2: #4f8cff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Helvetica,
+          Arial;
+        background: radial-gradient(1200px 600px at 20% -10%, #16324a33, transparent), var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+      header {
+        padding: 40px 24px 16px;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 22px;
+      }
+      .dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 4px;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      }
+      .tag {
+        color: var(--muted);
+        margin-top: 6px;
+        font-size: 14px;
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 16px 24px 64px;
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 1fr 1fr;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+      }
+      .card h2 {
+        margin: 0 0 4px;
+        font-size: 15px;
+      }
+      .card p.hint {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .full {
+        grid-column: 1 / -1;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin: 10px 0 4px;
+      }
+      input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: #0e1117;
+        color: var(--text);
+        font-size: 14px;
+      }
+      button {
+        margin-top: 14px;
+        padding: 10px 16px;
+        border: 0;
+        border-radius: 9px;
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        color: #04110b;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      button.secondary {
+        background: #1b2029;
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      pre {
+        background: #0e1117;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 12px;
+        overflow: auto;
+        font-size: 12px;
+        color: #cdd6e0;
+        max-height: 260px;
+        margin-top: 12px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        background: #12351f;
+        color: var(--brand);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo"><span class="dot"></span> EtherBranch</div>
+      <div class="tag">Programmable Ethereum Infrastructure for the Internet · Express example</div>
+    </header>
+    <main>
+      <section class="card">
+        <h2>Accept a USDC payment</h2>
+        <p class="hint">Posts to your server proxy, which calls the EtherBranch API.</p>
+        <label for="amount">Amount (USDC)</label>
+        <input id="amount" value="25.00" />
+        <label for="to">Recipient address</label>
+        <input id="to" value="0x52908400098527886E0F7030069857D2E4169EE7" />
+        <button id="pay">Pay 25.00 USDC</button>
+        <pre id="payOut">Awaiting payment…</pre>
+      </section>
+
+      <section class="card">
+        <h2>Revenue split preview</h2>
+        <p class="hint">Uses the SDK's exact largest-remainder split math.</p>
+        <label for="splitAmount">Amount (USDC)</label>
+        <input id="splitAmount" value="100.00" />
+        <button id="split" class="secondary">Preview 70 / 30 split</button>
+        <pre id="splitOut">Awaiting preview…</pre>
+      </section>
+
+      <section class="card full">
+        <h2>Webhooks</h2>
+        <p class="hint">Delivers a locally-signed event and verifies its HMAC signature.</p>
+        <button id="webhook" class="secondary">Send signed test webhook</button>
+        <span id="webhookBadge"></span>
+        <pre id="webhookOut">No webhook sent yet…</pre>
+      </section>
+
+      <section class="card full">
+        <h2>Recent payments</h2>
+        <p class="hint">Fetched from GET /api/etherbranch/payments</p>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Status</th>
+              <th>Amount</th>
+              <th>Tx Hash</th>
+            </tr>
+          </thead>
+          <tbody id="rows">
+            <tr>
+              <td colspan="4">No payments yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const api = '/api/etherbranch';
+
+      async function refresh() {
+        const res = await fetch(`${api}/payments?limit=10`);
+        const page = await res.json();
+        const rows = $('rows');
+        if (!page.data || page.data.length === 0) {
+          rows.innerHTML = '<tr><td colspan="4">No payments yet.</td></tr>';
+          return;
+        }
+        rows.innerHTML = page.data
+          .map(
+            (p) =>
+              `<tr><td>${p.id}</td><td><span class="badge">${p.status}</span></td>` +
+              `<td>${(Number(p.amount) / 1e6).toFixed(2)} ${p.asset}</td>` +
+              `<td>${p.txHash ? p.txHash.slice(0, 14) + '…' : '-'}</td></tr>`,
+          )
+          .join('');
+      }
+
+      $('pay').onclick = async () => {
+        $('payOut').textContent = 'Processing…';
+        const res = await fetch(`${api}/payments`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ asset: 'USDC', amount: $('amount').value, to: $('to').value }),
+        });
+        $('payOut').textContent = JSON.stringify(await res.json(), null, 2);
+        refresh();
+      };
+
+      $('split').onclick = async () => {
+        const res = await fetch(`${api}/split-preview`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            amount: $('splitAmount').value,
+            recipients: [
+              { address: '0x1111111111111111111111111111111111111111', bps: 7000 },
+              { address: '0x2222222222222222222222222222222222222222', bps: 3000 },
+            ],
+          }),
+        });
+        $('splitOut').textContent = JSON.stringify(await res.json(), null, 2);
+      };
+
+      $('webhook').onclick = async () => {
+        const res = await fetch(`${api}/demo-webhook`, { method: 'POST' });
+        const data = await res.json();
+        $('webhookOut').textContent = JSON.stringify(data, null, 2);
+        $('webhookBadge').innerHTML = data.delivered
+          ? ' <span class="badge">verified ✓</span>'
+          : ' <span class="badge" style="background:#3a1720;color:#ff8a9c">failed</span>';
+      };
+
+      refresh();
+    </script>
+  </body>
+</html>

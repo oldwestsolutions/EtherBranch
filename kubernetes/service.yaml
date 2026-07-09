@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: etherbranch-example
+  labels:
+    app: etherbranch-example
+spec:
+  selector:
+    app: etherbranch-example
+  ports:
+    - name: http
+      port: 80
+      targetPort: 4000
+  type: ClusterIP
