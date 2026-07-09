@@ -20,12 +20,13 @@ let subtleCryptoPromise: Promise<SubtleCrypto> | undefined;
 /** Web Crypto subtle API — global in modern runtimes, `node:crypto` on Node 18. */
 async function getSubtleCrypto(): Promise<SubtleCrypto> {
   if (!subtleCryptoPromise) {
-    subtleCryptoPromise = (async () => {
-      if (globalThis.crypto?.subtle) {
-        return globalThis.crypto.subtle;
+    subtleCryptoPromise = (async (): Promise<SubtleCrypto> => {
+      const globalSubtle = globalThis.crypto?.subtle;
+      if (globalSubtle) {
+        return globalSubtle;
       }
       const { webcrypto } = await import('node:crypto');
-      return webcrypto.subtle;
+      return webcrypto.subtle as SubtleCrypto;
     })();
   }
   return subtleCryptoPromise;
