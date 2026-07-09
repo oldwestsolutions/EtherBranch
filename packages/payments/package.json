@@ -1,6 +1,6 @@
 {
   "name": "@etherbranch/payments",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "ETH & USDC payments, revenue splits, streaming, and escrow for EtherBranch.",
   "license": "MIT",
   "type": "module",

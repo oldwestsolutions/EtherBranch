@@ -1,6 +1,6 @@
 {
   "name": "@etherbranch/wallets",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Wallet linking, verification, and smart accounts for EtherBranch (subset of @etherbranch/sdk-core).",
   "license": "MIT",
   "type": "module",

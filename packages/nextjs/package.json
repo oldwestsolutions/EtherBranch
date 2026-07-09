@@ -1,6 +1,6 @@
 {
   "name": "@etherbranch/nextjs",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Next.js SDK for EtherBranch — App Router route handlers, server actions, and webhook routes.",
   "license": "MIT",
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "@etherbranch/contracts",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Audited-style Solidity smart-contract templates for EtherBranch (revenue splits, escrow, treasuries, and more).",
   "license": "MIT",
   "type": "module",

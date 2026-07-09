@@ -1,6 +1,6 @@
 {
   "name": "@etherbranch/sdk-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-agnostic core SDK for EtherBranch — wallets, payments, contracts, treasury, and more.",
   "license": "MIT",
   "type": "module",

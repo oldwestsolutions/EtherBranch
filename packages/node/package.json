@@ -1,6 +1,6 @@
 {
   "name": "@etherbranch/node",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Node.js server SDK for EtherBranch — Express/NestJS/Fastify helpers and webhook middleware.",
   "license": "MIT",
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "@etherbranch/webhooks",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Webhook signature verification and event types for EtherBranch.",
   "license": "MIT",
   "type": "module",
